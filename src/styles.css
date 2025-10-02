@@ -31,6 +31,10 @@ header {
   align-items: center;
 }
 
+.status-bar{
+  text-align: center;
+}
+
 .current-weather-container {
   grid-area: currentWeather;
 }
