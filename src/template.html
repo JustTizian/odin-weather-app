@@ -1,16 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
-<body>
-    <form class="location-form">
-      <label for="location-input">Location: </label>
-      <input type="text" id="location-input" name="location">
-      <button>Search</button>
-    </form>
-    <div class="weather-display"></div>
-</body>
+  </head>
+  <body>
+    <header>
+      <form class="location-form">
+        <label for="location-input" id="location-input-label">Location: </label>
+        <input
+          type="text"
+          id="location-input"
+          name="location"
+          placeholder="Search for a city.."
+        />
+        <button>Search</button>
+      </form>
+    </header>
+
+    <div class="weather-display">
+      <div class="current-weather-container"></div>
+      <div class="current-day-container"></div>
+      <div class="two-weeks-forecast-container"></div>
+    </div>
+  </body>
 </html>

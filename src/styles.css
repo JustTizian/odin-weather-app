@@ -1,0 +1,71 @@
+* {
+  box-sizing: border-box;
+
+  padding: 0;
+  margin: 0;
+}
+
+header {
+  background-color: #0077b6;
+  padding: 20px;
+}
+
+#location-input {
+  padding: 5px;
+  font-size: 1.15rem;
+}
+
+#location-input-label {
+  font-size: 1.4rem;
+}
+
+.weather-display {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "currentWeather todayWeather"
+    "two-weeks two-weeks";
+
+  justify-items: center;
+  align-items: center;
+}
+
+.current-weather-container {
+  grid-area: currentWeather;
+}
+.current-day-container {
+  grid-area: todayWeather;
+}
+
+.two-weeks-forecast-container {
+  border: 1px solid blue;
+
+  width: max-content;
+
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+
+  gap: 10px;
+
+  grid-area: two-weeks;
+}
+
+.general-weather-container {
+  border: 1px solid red;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+  text-align: center;
+
+  width: 100px;
+
+  padding: 10px;
+}
+
+.condition-icon {
+  width: 48px;
+}
