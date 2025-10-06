@@ -48,6 +48,7 @@ main {
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
   gap: 10px;
+  margin: 40px;
 }
 
 .area {
@@ -57,7 +58,6 @@ main {
   justify-content: center;
   align-items: center;
   gap: 5px;
-  border: 2px solid white;
 }
 
 .forecast-weather-area {
@@ -69,4 +69,11 @@ main {
 
 .icon {
   width: 64px;
+}
+
+.temperature-button{
+  padding: 10px;
+  border-radius: 5px;
+
+  display: none;
 }
