@@ -3,7 +3,7 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 
 module.exports = {
-    entry: './src/script.js',
+    entry: './src/App.js',
     output: {
         path: path.resolve(__dirname, 'dist'),
         filename: 'main.js',

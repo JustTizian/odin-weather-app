@@ -5,6 +5,15 @@
   margin: 0;
 }
 
+body {
+  height: 100vh;
+  background-color: black;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+}
+
 header {
   background-color: #0077b6;
   padding: 20px;
@@ -19,57 +28,45 @@ header {
   font-size: 1.4rem;
 }
 
-.weather-display {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  grid-template-areas:
-    "currentWeather todayWeather"
-    "two-weeks two-weeks";
-
-  justify-items: center;
-  align-items: center;
+footer {
+  background-color: #0077b6;
+  padding: 20px;
 }
 
-.status-bar{
-  text-align: center;
-}
-
-.current-weather-container {
-  grid-area: currentWeather;
-}
-.current-day-container {
-  grid-area: todayWeather;
-}
-
-.two-weeks-forecast-container {
-  border: 1px solid blue;
-
-  width: max-content;
-
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-
-  gap: 10px;
-
-  grid-area: two-weeks;
-}
-
-.general-weather-container {
-  border: 1px solid red;
+main {
+  margin-top: 40px;
+  flex: 1;
 
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  justify-content: center;
   align-items: center;
-  text-align: center;
-
-  width: 100px;
-
-  padding: 10px;
 }
 
-.condition-icon {
-  width: 48px;
+.weather-areas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+}
+
+.area {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border: 2px solid white;
+}
+
+.forecast-weather-area {
+  grid-column: 1/3;
+
+  display: flex;
+  gap: 10px;
+}
+
+.icon {
+  width: 64px;
 }

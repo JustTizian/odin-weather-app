@@ -1,73 +1,101 @@
-const weatherDisplay = document.querySelector(".weather-display");
-const statusBar = document.querySelector(".status-bar");
+import { format } from "date-fns";
 
-function updateStatusBar(msg) {
-  statusBar.textContent = msg;
+const locationForm = document.querySelector(".location-form");
+
+function bindLocationFormEvent(handler) {
+  locationForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const location = e.target.elements["location"].value;
+    handler(location);
+  });
 }
+
+const currentWeatherContainer = document.querySelector(".current-weather-area");
+const todayWeatherContainer = document.querySelector(".today-weather-area");
+const forecastWeatherContainer = document.querySelector(
+  ".forecast-weather-area",
+);
 
 function displayData(data) {
   console.log(data);
 
-  statusBar.textContent =
-    "Showing Weather Information for: " + data.resolvedAddress;
+currentWeatherContainer.replaceChildren()
+todayWeatherContainer.replaceChildren()
+forecastWeatherContainer.replaceChildren()
 
+  const currentDate = new Date(data.current.datetimeEpoch * 1000);
   const currentData = data.current;
-  const currentWeatherContainer = createGeneralWeatherContainer(currentData);
-  currentWeatherContainer.classList.add("current-weather-container");
 
-  const currentDayData = data.days.shift();
-  const currentDayContainer = createGeneralWeatherContainer(currentDayData);
-  currentDayContainer.classList.add("current-day-container");
+  const currentTime = format(currentDate, "H:mm");
+  const currentIcon = currentData.icon;
+  const currentTemp = currentData.temp;
 
-  const twoWeeksForecastContainer = document.createElement("div");
-  const twoWeeksForecastData = data.days;
-  twoWeeksForecastContainer.classList.add("two-weeks-forecast-container");
-  twoWeeksForecastData.forEach((dayData) => {
-    twoWeeksForecastContainer.append(createGeneralWeatherContainer(dayData));
+  const timeDisplay = document.createElement("h2");
+  timeDisplay.textContent = currentTime;
+
+  const iconDisplay = document.createElement("img");
+  import(`./assets/${currentIcon}.png`).then((icon) => {
+    iconDisplay.src = icon.default;
   });
+  iconDisplay.classList.add("icon");
 
-  weatherDisplay.append(
-    currentWeatherContainer,
-    currentDayContainer,
-    twoWeeksForecastContainer,
-  );
-}
+  const tempDisplay = document.createElement("h2");
+  tempDisplay.textContent = currentTemp;
 
-function createGeneralWeatherContainer(data) {
-  const generalWeatherContainer = document.createElement("div");
-  generalWeatherContainer.classList.add("general-weather-container");
+  currentWeatherContainer.append(timeDisplay, iconDisplay, tempDisplay);
 
-  const weekDayEl = document.createElement("h5");
-  const dateEl = document.createElement("h5");
-  const conditionImageEl = document.createElement("img");
-  const conditionTextEl = document.createElement("h5");
-  const temperatureEl = document.createElement("h5");
+  const todayData = data.days.shift();
+  const todayTempMinMaxDisplay = document.createElement("h3");
+  const todaySunriseDisplay = document.createElement("h3");
+  const todaySunsetDisplay = document.createElement("h3");
+  const todayHumidityDisplay = document.createElement("h3");
+  const todayUVIndexDisplay = document.createElement("h3");
 
-  weekDayEl.textContent = "Mon";
-  dateEl.textContent = data.datetime;
-  import(`./assets/${data.icon}.png`).then(
-    (image) => (conditionImageEl.src = image.default),
-  );
-  console.log(`./assets/${data.icon}.png`);
-  conditionTextEl.textContent = data.conditions;
-  if (data.tempmin) {
-    temperatureEl.textContent = `${data.tempmin} / ${data.tempmax}`;
-  } else {
-    temperatureEl.textContent = `${data.temp}`;
-  }
+  todayTempMinMaxDisplay.textContent = `${todayData.tempmin}/${todayData.tempmax}`;
+  todaySunriseDisplay.textContent = "Sunrise: " + todayData.sunrise;
+  todaySunsetDisplay.textContent = "Sunset: " + todayData.sunset;
+  todayHumidityDisplay.textContent = "Humidity: " + todayData.humidity;
+  todayUVIndexDisplay.textContent = "UV Index: " + todayData.uvindex;
 
-  generalWeatherContainer.append(
-    weekDayEl,
-    dateEl,
-    conditionImageEl,
-    conditionTextEl,
-    temperatureEl,
+  todayWeatherContainer.append(
+    todayTempMinMaxDisplay,
+    todaySunriseDisplay,
+    todaySunsetDisplay,
+    todayHumidityDisplay,
+    todayUVIndexDisplay,
   );
 
-  return generalWeatherContainer;
+  data.days.forEach((day) => {
+    const dayContainer = document.createElement("div");
+    dayContainer.classList.add("area");
+
+    const dayWeekDay = format(
+      new Date(day.datetimeEpoch * 1000),
+      "EEE",
+    );
+
+    const dayWeekDayDisplay = document.createElement("h3");
+    const dayIconDisplay = document.createElement("img");
+    const dayMinMaxTempDisplay = document.createElement("h3");
+
+    dayWeekDayDisplay.textContent = dayWeekDay;
+    import(`./assets/${day.icon}.png`).then((icon) => {
+      dayIconDisplay.src = icon.default;
+    });
+
+    dayMinMaxTempDisplay.textContent = `${day.tempmin}/${day.tempmax}`;
+
+    dayContainer.append(
+      dayWeekDayDisplay,
+      dayIconDisplay,
+      dayMinMaxTempDisplay,
+    );
+    forecastWeatherContainer.append(dayContainer);
+  });
 }
 
 export default {
-  updateStatusBar,
+  bindLocationFormEvent,
+
   displayData,
 };
