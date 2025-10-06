@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkjs_template=self.webpackChunkjs_template||[]).push([[768],{768:(e,p,s)=>{e.exports=s.p+"f216f30e368ba0b6eef0.png"}}]);
